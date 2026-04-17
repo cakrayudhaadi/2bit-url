@@ -3,7 +3,6 @@ package com._bit.shortener.controller;
 import com._bit.shortener.dto.GlobalResponse;
 import com._bit.shortener.dto.ShortenedUrlRequestDTO;
 import com._bit.shortener.dto.ShortenedUrlResponseDTO;
-import com._bit.shortener.exception.StatusException;
 import com._bit.shortener.mapper.ShortenedUrlMapper;
 import com._bit.shortener.service.UrlService;
 import com._bit.shortener.util.ResponseUtil;
@@ -23,23 +22,13 @@ public class UrlShortenerController {
 
     @PostMapping("")
     public ResponseEntity<GlobalResponse<String>> createShortenedUrl(@RequestBody ShortenedUrlRequestDTO requestDTO) {
-        String shortenedUrl;
-        try {
-            shortenedUrl = urlService.createShortenedUrl(shortenedUrlMapper.toEntity(requestDTO));
-        } catch (StatusException e) {
-            return ResponseUtil.build(null, null, e);
-        }
+        String shortenedUrl = urlService.createShortenedUrl(shortenedUrlMapper.toEntity(requestDTO));
         return ResponseUtil.build(shortenedUrl, "Shortened url successfully created", HttpStatus.CREATED);
     }
 
     @GetMapping("/{shortenedUrl}")
     public ResponseEntity<GlobalResponse<String>> getUrlByShortenedUrl(@PathVariable String shortenedUrl) {
-        String url;
-        try {
-            url = urlService.getUrlByShortenedUrl(shortenedUrl);
-        } catch (StatusException e) {
-            return ResponseUtil.build(null, null, e);
-        }
+        String url = urlService.getUrlByShortenedUrl(shortenedUrl);
         return ResponseUtil.build(url, "Shortened url successfully fetched", HttpStatus.OK);
     }
 

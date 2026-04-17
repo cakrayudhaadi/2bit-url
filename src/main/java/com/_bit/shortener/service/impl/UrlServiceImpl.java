@@ -57,7 +57,7 @@ public class UrlServiceImpl implements UrlService {
     public String getUrlByShortenedUrl(String shortenedUrl) {
         String url = urlRepository.findUrlByShortenedUrl(shortenedUrl);
         if (url == null) {
-            throw new StatusException("Shortened Url is already exists", HttpStatus.NOT_FOUND);
+            throw new StatusException("Shortened Url not found", HttpStatus.NOT_FOUND);
         }
 
         return url;
