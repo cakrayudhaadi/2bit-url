@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
-import java.util.UUID;
 
 @Entity
 @Table(name = "shortened_urls")
@@ -13,14 +12,14 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class ShortenedUrl {
+public class Url {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", updatable = false, nullable = false)
-    private UUID id;
+    private Integer id;
 
-    @Column(name = "url", nullable = false, unique = true)
-    private String url;
+    @Column(name = "original_url", nullable = false, unique = true)
+    private String originalUrl;
 
     @Column(name = "shortened_url", unique = true)
     private String shortenedUrl;
@@ -34,5 +33,9 @@ public class ShortenedUrl {
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDate.now();
+
+        if (this.expiredAt == null) {
+            this.expiredAt = LocalDate.now().plusMonths(1);
+        }
     }
 }

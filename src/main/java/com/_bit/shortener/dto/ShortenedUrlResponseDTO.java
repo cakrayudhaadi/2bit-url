@@ -12,7 +12,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ShortenedUrlResponseDTO {
-    private String url;
+    private String originalUrl;
     private String shortenedUrl;
     private LocalDate expiredAt;
 }
